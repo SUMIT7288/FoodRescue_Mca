@@ -1,122 +1,110 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import { AuthProvider } from "./context/AuthContext";
+
+import Header from "./components/HEADER/Header";
+import Footer from "./components/FOOTER/Footer";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+// Common Pages
+import Home from "./pages/Home/Home";
+import Login from "./pages/Login/Login";
+import Register from "./pages/Register/Register";
+
+// Restaurant Pages
+import RestaurantDashboard from "./pages/Restaurant/RestaurantDashboard";
+import RestaurantRequests from "./pages/Restaurant/RestaurantRequests";
+
+// NGO Pages
+import NGODashboard from "./pages/NGO/NGODashboard";
+import MyRequests from "./pages/NGO/MyRequests";
+
+// Admin Pages
+import AdminDashboard from "./pages/Admin/AdminDashboard";
+
+import "./App.css";
+import "./styles/global.css";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <BrowserRouter>
+      <AuthProvider>
+        <Header />
 
-      <div className="ticks"></div>
+        <main>
+          <Routes>
+            {/* Common Routes */}
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            {/* Restaurant Routes */}
+            <Route
+              path="/restaurant-dashboard"
+              element={
+                <ProtectedRoute allowedRole="RESTAURANT">
+                  <RestaurantDashboard />
+                </ProtectedRoute>
+              }
+            />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+            <Route
+              path="/restaurant-requests"
+              element={
+                <ProtectedRoute allowedRole="RESTAURANT">
+                  <RestaurantRequests />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* NGO Routes */}
+            <Route
+              path="/ngo-dashboard"
+              element={
+                <ProtectedRoute allowedRole="NGO">
+                  <NGODashboard />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/my-requests"
+              element={
+                <ProtectedRoute allowedRole="NGO">
+                  <MyRequests />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* Admin Route */}
+            <Route
+              path="/admin-dashboard"
+              element={
+                <ProtectedRoute allowedRole="ADMIN">
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* Not Found Route */}
+            <Route
+              path="*"
+              element={
+                <div className="not-found">
+                  <h1>404</h1>
+                  <h2>Page Not Found</h2>
+                  <p>The page you are looking for does not exist.</p>
+                </div>
+              }
+            />
+          </Routes>
+        </main>
+
+        <Footer />
+      </AuthProvider>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
