@@ -1,0 +1,144 @@
+.ngo-dashboard {
+    min-height: 80vh;
+    padding: 45px 7%;
+    background: #faf8f5;
+}
+
+.ngo-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.ngo-welcome h1 {
+    color: #34245c;
+    margin-bottom: 8px;
+}
+
+.ngo-welcome p,
+.ngo-section-heading p {
+    color: #777;
+}
+
+.ngo-welcome button,
+.ngo-donation-card button {
+    border: none;
+    background: #34245c;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.ngo-welcome button:hover,
+.ngo-donation-card button:hover {
+    background: #514080;
+}
+
+.ngo-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin: 25px 0 40px;
+}
+
+.ngo-stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    width: 100%;
+    box-shadow: 0 3px 15px #0000000d;
+    border: 1px solid #eeeaf3;
+}
+
+.ngo-stat-card h2 {
+    color: #f08a5d;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.ngo-stat-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+.ngo-section-heading {
+    margin-bottom: 22px;
+}
+
+.ngo-section-heading h2 {
+    color: #34245c;
+    margin-bottom: 7px;
+}
+
+.ngo-donation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.ngo-donation-card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #0000000d;
+}
+
+.ngo-status {
+    display: inline-block;
+    background: #fff0e8;
+    color: #d9754b;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ngo-donation-card h3 {
+    color: #34245c;
+    margin: 15px 0 8px;
+}
+
+.ngo-donation-card > p {
+    color: #777;
+    margin-bottom: 18px;
+}
+
+.ngo-donation-details {
+    margin-bottom: 20px;
+}
+
+.ngo-donation-details p {
+    color: #555;
+    margin: 9px 0;
+    overflow-wrap: anywhere;
+}
+
+.ngo-donation-card button {
+    width: 100%;
+    background: #f08a5d;
+}
+
+.ngo-donation-card button:hover {
+    background: #d9754b;
+}
+
+.ngo-message,
+.ngo-info {
+    margin: 20px 0;
+    color: #514080;
+}
+
+.ngo-donation-card button:disabled {
+    background: #cccccc;
+    color: #666666;
+    cursor: not-allowed;
+}
+
+.ngo-donation-card button:disabled:hover {
+    background: #cccccc;
+}
